@@ -46,14 +46,17 @@ Expected response is a JSON array:
 ## Direction B: partner reads Campus Essentials products
 
 The partner backend should configure `OUR_API_BASE_URL` to the deployed Campus
-Essentials backend origin and call:
+Essentials backend origin. Campus Essentials supports both collection paths:
 
 ```http
 GET {OUR_API_BASE_URL}/api/v1/products
+GET {OUR_API_BASE_URL}/api/products
 Accept: application/json
 ```
 
-The response is an array using the same product fields shown above. Example:
+Both paths return the same local-product JSON array. The versioned path remains
+supported for existing consumers such as `PartnerProductClient`. The response
+uses the same product fields shown above. Example:
 
 ```json
 [
@@ -80,6 +83,7 @@ them into its local product table merely to display them.
 | Method and path | Purpose | Successful response |
 | --- | --- | --- |
 | `GET /api/v1/products` | List local Campus Essentials products | `200`, product array |
+| `GET /api/products` | List local Campus Essentials products (unversioned alias) | `200`, same product array |
 | `GET /api/v1/products/{id}` | Read one local product | `200`, product object |
 | `GET /api/v1/partner/products` | Fetch partner products via this backend | `200`, `{ "products": [], "status": { "available": false, "message": "..." } }` on partner failure |
 | `GET /api/v1/partner/status` | Check partner connection | `200`, `{ "available": true, "message": "Partner API connected" }` |
@@ -125,8 +129,8 @@ implemented as a required setting in this application.
 
 ## Test communication in both directions
 
-1. Start each application with its own database and verify its own
-   `GET /api/v1/products` returns its seeded products.
+1. Start each application with its own database and verify Campus Essentials'
+   `GET /api/v1/products` and `GET /api/products` return the same seeded products.
 2. Deploy or expose both backend APIs over reachable HTTPS URLs. A local
    `localhost` address in one container is not reachable from the other.
 3. Set Campus Essentials' `PARTNER_API_BASE_URL` to the partner backend origin,
