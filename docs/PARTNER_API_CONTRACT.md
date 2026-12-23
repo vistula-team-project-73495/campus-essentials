@@ -8,12 +8,12 @@ to the consumer's product table.
 ## Direction A: Campus Essentials reads partner products
 
 Configure `PARTNER_API_BASE_URL` to the partner backend's public base URL, for
-example `https://partner.example.edu` (no trailing slash and no `/api/v1` suffix).
+example `https://campus-tech-daniyar.onrender.com` (no trailing slash or API path).
 
 Campus Essentials calls:
 
 ```http
-GET {PARTNER_API_BASE_URL}/api/v1/products
+GET {PARTNER_API_BASE_URL}/api/products
 Accept: application/json
 ```
 
@@ -55,8 +55,8 @@ Accept: application/json
 ```
 
 Both paths return the same local-product JSON array. The versioned path remains
-supported for existing consumers such as `PartnerProductClient`. The response
-uses the same product fields shown above. Example:
+supported for compatibility. The response uses the same product fields shown
+above. Example:
 
 ```json
 [
@@ -133,8 +133,9 @@ implemented as a required setting in this application.
    `GET /api/v1/products` and `GET /api/products` return the same seeded products.
 2. Deploy or expose both backend APIs over reachable HTTPS URLs. A local
    `localhost` address in one container is not reachable from the other.
-3. Set Campus Essentials' `PARTNER_API_BASE_URL` to the partner backend origin,
-   restart it, and request `/api/v1/partner/status`. Confirm `available: true`.
+3. Set Campus Essentials' `PARTNER_API_BASE_URL` to the partner backend origin
+   (for example, `https://campus-tech-daniyar.onrender.com`), restart it, and
+   request `/api/v1/partner/status`. Confirm `available: true`.
 4. Request Campus Essentials' `/api/v1/catalog`; verify the response contains
    `LOCAL` and `PARTNER` products with prefixed identifiers. Confirm the partner
    storefront displays Campus Essentials products by calling its own integration.

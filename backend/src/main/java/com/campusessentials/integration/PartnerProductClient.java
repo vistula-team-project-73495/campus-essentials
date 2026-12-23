@@ -18,7 +18,7 @@ public class PartnerProductClient {
                                 @Value("${partner.api.connect-timeout:2s}") java.time.Duration connectTimeout,
                                 @Value("${partner.api.response-timeout:3s}") java.time.Duration responseTimeout) {
         String normalized = baseUrl == null ? "" : baseUrl.trim().replaceAll("/+$", "");
-        this.endpoint = normalized.isBlank() ? "" : normalized + "/api/v1/products";
+        this.endpoint = normalized.isBlank() ? "" : normalized + "/api/products";
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
         requestFactory.setConnectTimeout(connectTimeout);
         requestFactory.setReadTimeout(responseTimeout);
