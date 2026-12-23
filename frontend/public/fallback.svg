@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f0ede5"/>
+  <circle cx="400" cy="290" r="98" fill="#e5dfd2"/>
+  <path d="M355 340V244l45-28 45 28v96zm22-6v-43h46v43m-46-60h13m20 0h13" fill="none" stroke="#75816f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="465" text-anchor="middle" fill="#53604f" font-family="sans-serif" font-size="24">A little study essential</text>
+</svg>
